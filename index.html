@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portable Demo App</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#000000">
+    <style>
+        body { font-family: system-ui; text-align: center; padding: 2rem; background: #f0f0f0; }
+        button { padding: 1rem 2rem; font-size: 1.2rem; background: #0070f3; color: white; border: none; border-radius: 8px; }
+        #counter { font-size: 3rem; margin: 1rem 0; }
+        @media (prefers-color-scheme: dark) { body { background: #111; color: white; } }
+    </style>
+</head>
+<body>
+    <h1>Portable Web App Demo</h1>
+    <p>Tap to increment. Works offline!</p>
+    <div id="counter">0</div>
+    <button onclick="increment()">+</button>
+    <script>
+        let count = 0;
+        const counterEl = document.getElementById('counter');
+        function increment() { count++; counterEl.textContent = count; }
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
+</body>
+</html>
